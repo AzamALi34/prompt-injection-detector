@@ -17,6 +17,7 @@ while True:
         break
     found = check(text)
     if found:
-        print("SUSPICIOUS:", ", ".join(found))
+        level = "HIGH" if len(found) > 1 else "MEDIUM"
+        print(level, "risk:", ", ".join(found))
     else:
-        print("No known pattern found")
+        print("LOW risk: no known pattern found")
